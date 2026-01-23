@@ -118,6 +118,32 @@ start = [1000.0, 620.0]
 distance = 190.0
 rows = ["top", "home", "bottom"]
 
+[column.pinky]
+start = [1190.0, 620.0]
+distance = 190.0
+rows = ["top", "home", "bottom"]
+
+[column.ring]
+start = [1380.0, 580.0]
+distance = 190.0
+rows = ["top", "home", "bottom"]
+
+[column.middle]
+start = [1570.0, 540.0]
+distance = 190.0
+rows = ["top", "home", "bottom"]
+
+[column.index]
+start = [1760.0, 565.0]
+distance = 190.0
+rows = ["top", "home", "bottom"]
+
+[column.inner]
+start = [1950.0, 590.0]
+distance = 190.0
+rows = ["top", "home", "bottom"]
+
+
 [[column.outer.applications]]
 from = 0
 rules = [
@@ -131,24 +157,36 @@ rules = [
 from = 1
 rules = ["connect_y"]
 
+[[column.pinky.applications]]
+from = 1
+rules = ["connect_y"]
+
+[[column.ring.applications]]
+from = 1
+rules = ["connect_y"]
+
+[[column.middle.applications]]
+from = 1
+rules = ["connect_y"]
+
+[[column.index.applications]]
+from = 1
+rules = ["connect_y"]
+
+[[column.inner.applications]]
+from = 1
+rules = ["connect_y"]
+
 # [[column.outer.applications]]
 # from = 0
 # to = 1
 # rules = ["outer_p6"]
 
 
-[column.pinky]
-start = [1190.0, 620.0]
-distance = 190.0
-rows = ["top", "home", "bottom"]
-
 # [[column.pinky.applications]]
 # from = 0
 # rules = ["key", "diode", "vias"]
 
-[[column.pinky.applications]]
-from = 1
-rules = ["connect_y"]
 
 # [[column.pinky.applications]]
 # from = 0
@@ -156,29 +194,14 @@ rules = ["connect_y"]
 # rules = ["pinky_p5"]
 
 
-# [column.ring]
-# start = [1380.0, 405.0]
-# distance = 190.0
-# rows = ["num", "top", "home", "bottom"]
-
 # [[column.ring.applications]]
 # from = 0
 # rules = ["key", "diode", "vias"]
 
 # [[column.ring.applications]]
-# from = 1
-# rules = ["connect_y"]
-
-# [[column.ring.applications]]
 # from = 0
 # to = 1
 # rules = ["ring_p4"]
-
-
-# [column.middle]
-# start = [1570.0, 380.0]
-# distance = 190.0
-# rows = ["num", "top", "home", "bottom"]
 
 # [[column.middle.applications]]
 # from = 0
@@ -199,11 +222,6 @@ rules = ["connect_y"]
 # rules = ["connect_cluster"]
 
 
-# [column.index]
-# start = [1760.0, 405.0]
-# distance = 190.0
-# rows = ["num", "top", "home", "bottom"]
-
 # [[column.index.applications]]
 # from = 0
 # rules = ["key", "diode", "vias"]
@@ -222,11 +240,6 @@ rules = ["connect_y"]
 # to = 4
 # rules = ["connect_cluster"]
 
-
-# [column.inner]
-# start = [1950.0, 430.0]
-# distance = 190.0
-# rows = ["num", "top", "home", "bottom"]
 
 # [[column.inner.applications]]
 # from = 0

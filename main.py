@@ -1,5 +1,6 @@
 from kipy import KiCad
 from kipy.board_types import Track, BoardLayer, FootprintInstance, Pad, Net
+from kipy.proto.common.types import KiCadObjectType
 from kipy.geometry import Vector2
 from typing import List
 import tomllib
@@ -10,6 +11,16 @@ from collections import defaultdict
 
 
 MM = 100_000
+
+
+def clear_all_tracks(board):
+    """Remove all tracks (traces and arcs) from the board."""
+    tracks = board.get_items(types=[KiCadObjectType.KOT_PCB_TRACE, KiCadObjectType.KOT_PCB_ARC])
+    if tracks:
+        print(f"Removing {len(tracks)} tracks...")
+        board.remove_items(tracks)
+    else:
+        print("No tracks to remove.")
 
 
 def main():
@@ -28,6 +39,7 @@ def main():
         serialize_selection(sel)
     else:
         commit = board.begin_commit()
+        clear_all_tracks(board)
         config.apply(board)
         board.push_commit(commit, "KB Routes")
 
