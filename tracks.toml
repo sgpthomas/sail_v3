@@ -1,0 +1,512 @@
+[[routes.key]]
+points = [
+       [16.5, 50.0],
+       [4.75, 50.0],
+       [-82.75, -37.5],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.key]]
+points = [
+       [82.75, -37.5],
+       [82.75, 5.35],
+       [38.1, 50.0],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.diode]]
+points = [
+       [-16.5, 50.0],
+       [-38.1, 50.0],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.diode]]
+points = [
+       [38.1, 50.0],
+       [16.5, 50.0],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.diode]]
+points = [
+       [-16.5, 50.0],
+       [-38.1, 50.0],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.diode]]
+points = [
+       [38.1, 50.0],
+       [16.5, 50.0],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.vias]]
+points = [
+       [-29.5, -59.5],
+       [0.0, -35.0],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.vias]]
+points = [
+       [29.5, -59.5],
+       [0.0, -35.0],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.connect_y]]
+points = [
+       [-32.75, -59.5],
+       [-65.0, -91.75],
+       [-65.0, -150.0],
+       [-31.24, -183.76],
+       [-31.24, -247.99],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.connect_x]]
+points = [
+       [-38.1, 50.0],
+       [-18.1, 70.0],
+       [131.9, 70.0],
+       [151.9, 50.0],
+       [171.9, 70.0],
+       [296.9, 70.0],
+       [341.9, 25.0],
+       [369.4, 52.5],
+       [479.4, 52.5],
+       [531.9, 0.0],
+       [559.4, 27.5],
+       [719.4, 27.5],
+       [746.9, 50.0],
+       [911.9, 50.0],
+]
+layer = "BL_F_Cu"
+width = 2.5
+# start = [1000.0, 430.0]
+# distance = 190.0
+# rows = 4
+
+# [routes.connect_col_front]
+# points = [
+#        [32.75, -59.5],
+#        [32.75, -82.25],
+#        [0.0, -115.0],
+#        [-85.0, -115.0],
+#        [-105.0, -135.0],
+#        [-105.0, -250.0],
+#        [-86.74, -268.26],
+#        [13.99, -268.26],
+#        [32.75, -249.5],
+# ]
+# layer = "BL_F_Cu"
+# width = 2.5
+
+[column.outer]
+start = [1000.0, 620.0]
+distance = 190.0
+rows = ["top", "home", "bottom"]
+
+[[column.outer.applications]]
+from = 0
+rules = [
+      "key",
+      "diode",
+      "vias",
+      # "connect_x"
+      ]
+
+[[column.outer.applications]]
+from = 1
+rules = ["connect_y"]
+
+# [[column.outer.applications]]
+# from = 0
+# to = 1
+# rules = ["outer_p6"]
+
+
+[column.pinky]
+start = [1190.0, 620.0]
+distance = 190.0
+rows = ["top", "home", "bottom"]
+
+# [[column.pinky.applications]]
+# from = 0
+# rules = ["key", "diode", "vias"]
+
+[[column.pinky.applications]]
+from = 1
+rules = ["connect_y"]
+
+# [[column.pinky.applications]]
+# from = 0
+# to = 1
+# rules = ["pinky_p5"]
+
+
+# [column.ring]
+# start = [1380.0, 405.0]
+# distance = 190.0
+# rows = ["num", "top", "home", "bottom"]
+
+# [[column.ring.applications]]
+# from = 0
+# rules = ["key", "diode", "vias"]
+
+# [[column.ring.applications]]
+# from = 1
+# rules = ["connect_y"]
+
+# [[column.ring.applications]]
+# from = 0
+# to = 1
+# rules = ["ring_p4"]
+
+
+# [column.middle]
+# start = [1570.0, 380.0]
+# distance = 190.0
+# rows = ["num", "top", "home", "bottom"]
+
+# [[column.middle.applications]]
+# from = 0
+# rules = ["key", "diode", "vias"]
+
+# [[column.middle.applications]]
+# from = 1
+# rules = ["connect_y"]
+
+# [[column.middle.applications]]
+# from = 0
+# to = 1
+# rules = ["middle_p3"]
+
+# [[column.middle.applications]]
+# from = 3
+# to = 4
+# rules = ["connect_cluster"]
+
+
+# [column.index]
+# start = [1760.0, 405.0]
+# distance = 190.0
+# rows = ["num", "top", "home", "bottom"]
+
+# [[column.index.applications]]
+# from = 0
+# rules = ["key", "diode", "vias"]
+
+# [[column.index.applications]]
+# from = 1
+# rules = ["connect_y"]
+
+# [[column.index.applications]]
+# from = 0
+# to = 1
+# rules = ["index_p2"]
+
+# [[column.index.applications]]
+# from = 3
+# to = 4
+# rules = ["connect_cluster"]
+
+
+# [column.inner]
+# start = [1950.0, 430.0]
+# distance = 190.0
+# rows = ["num", "top", "home", "bottom"]
+
+# [[column.inner.applications]]
+# from = 0
+# rules = ["key", "diode", "vias"]
+
+# [[column.inner.applications]]
+# from = 1
+# rules = ["connect_y"]
+
+# [[column.inner.applications]]
+# from = 0
+# to = 1
+# rules = ["inner_p1", "num_p0"]
+
+# [[column.inner.applications]]
+# from = 1
+# to = 2
+# rules = ["top_p9"]
+
+# [[column.inner.applications]]
+# from = 2
+# to = 3
+# rules = ["home_p16"]
+
+# [[column.inner.applications]]
+# from = 3
+# to = 4
+# rules = ["bottom_p10", "connect_cluster"]
+
+
+# [[apply]]
+# at = [1665.0, 1190.0]
+# col = "mod"
+# row = "cluster"
+# rules = ["key", "diode", "vias"]
+# rotation = 10
+
+# [[apply]]
+# at = [1875.50266, 1227.1173]
+# col = "mod"
+# row = "cluster"
+# rules = ["key", "diode", "vias"]
+# rotation = 20
+
+# [[apply]]
+# at = [2076.36195, 1300.2241]
+# col = "mod"
+# row = "cluster"
+# rules = ["key", "diode", "vias"]
+# rotation = 30
+
+# [[apply]]
+# at = [2076.36195, 1300.2241]
+# col = "mod"
+# row = "cluster"
+# rules = ["cluster_p14"]
+
+
+# ## ONE-OFF tracks
+# [[routes.outer_p6]] # outer to P6
+# points = [
+#        [-32.75, -59.5],
+#        [2.75, -95.0],
+#        [288.6219, -95.0],
+#        [335.4119, -141.79],
+#        [654.3681, -141.79],
+#        [674.6381, -121.52],
+#        [1014.8581, -121.52],
+#        [1105.0, -31.3781],
+#        [1105.0, 162.3],
+#        [1073.8, 193.5],
+# ]
+# layer = "BL_B_Cu"
+# width = 2.5
+
+# # pinky to P5
+# [[routes.pinky_p5]]
+# points = [
+#        [-32.75, -59.5],
+#        [-2.375, -89.875],
+#        [99.875, -89.875],
+#        [147.28, -137.28],
+#        [462.5, -137.28],
+#        [482.77, -117.01],
+#        [822.99, -117.01],
+#        [909.353, -30.647],
+#        [909.353, 142.547],
+#        [883.8, 168.1],
+# ]
+# layer = "BL_B_Cu"
+# width = 2.5
+
+# # ring to P4
+# [[routes.ring_p4]]
+# points = [
+#        [-32.75, -59.5],
+#        [15.52, -107.77],
+#        [270.0, -107.77],
+#        [290.27, -87.5],
+#        [629.4043, -87.5],
+#        [714.843, -2.0613],
+#        [714.843, 146.657],
+#        [693.8, 167.7],
+# ]
+# layer = "BL_B_Cu"
+# width = 2.5
+
+# # middle to P3
+# [[routes.middle_p3]]
+# points = [
+#        [-32.75, -59.5],
+#        [-13.99, -78.26],
+#        [76.74, -78.26],
+#        [97.23, -57.77],
+#        [437.7562, -57.77],
+#        [520.333, 24.8068],
+#        [520.333, 150.767],
+#        [503.8, 167.3],
+# ]
+# layer = "BL_B_Cu"
+# width = 2.5
+
+# # index to P2
+# [[routes.index_p2]]
+# points = [
+#        [-32.75, -59.5],
+#        [-13.99, -78.26],
+#        [245.8881, -78.26],
+#        [325.823, 1.6749],
+#        [325.823, 104.877],
+#        [313.8, 116.9],
+# ]
+# layer = "BL_B_Cu"
+# width = 2.5
+
+# # inner to P1
+# [[routes.inner_p1]]
+# points = [
+#        [-32.75, -59.5],
+#        [-13.99, -78.26],
+#        [74.51, -78.26],
+#        [123.8, -28.97],
+#        [123.8, -9.7],
+# ]
+# layer = "BL_B_Cu"
+# width = 2.5
+
+# [[routes.num_p0]]
+# points = [
+#        [-38.1, 50.0],
+#        [-25.315, 62.785],
+#        [76.715, 62.785],
+#        [123.8, 15.7],
+# ]
+# layer = "BL_F_Cu"
+# width = 2.5
+
+# [[routes.top_p9]]
+# points = [
+#        [-38.1, 50.0],
+#        [-8.4, 79.7],
+#        [123.8, 79.7],
+# ]
+# layer = "BL_F_Cu"
+# width = 2.5
+
+# [[routes.home_p16]]
+# points = [
+#        [-38.1, 50.0],
+#        [6.9, 95.0],
+#        [217.5, 95.0],
+#        [264.177, 48.323],
+#        [264.177, -123.677],
+#        [276.2, -135.7],
+# ]
+# layer = "BL_F_Cu"
+# width = 2.5
+
+# [[routes.bottom_p10]]
+# points = [
+#        [-38.1, 50.0],
+#        [-25.315, 62.785],
+#        [74.715, 62.785],
+#        [276.2, -138.7],
+#        [276.2, -300.3],
+# ]
+# layer = "BL_F_Cu"
+# width = 2.5
+
+# [[routes.cluster_p14]]
+# points = [
+#        [-57.99557, 24.25126],
+#        [-77.62842, 4.6184],
+#        [-77.62842, -196.45763],
+#        [161.86105, -435.9471],
+#        [161.86105, -639.30111],
+#        [149.83805, -651.32411],
+# ]
+# layer = "BL_F_Cu"
+# width = 2.5
+
+# [[routes.connect_cluster]]
+# points = [
+#        [0.0, -35.0],
+#        [17.5, -35.0],
+#        [40.0, -12.5],
+#        [40.0, 10.0],
+#        [0.0, 50.0],
+#        [0.0, 102.63735],
+# ]
+# layer = "BL_B_Cu"
+# width = 2.5
+
+# [[apply]]
+# at = [2150.0, 780.0]
+# rules = ["reset_gnd", "battery_gnd"]
+# net = "GND"
+
+# [[apply]]
+# at = [2150.0, 780.0]
+# rules = ["reset_rst"]
+# net = "RST"
+
+# [[apply]]
+# at = [2150.0, 780.0]
+# rules = ["battery_raw"]
+# net = "RAW"
+
+# # reset button GND
+# [[routes.reset_gnd]]
+# points = [
+#        [-31.0, -18.5],
+#        [31.0, -18.5],
+#        [31.0, -285.0],
+#        [31.0, -289.1],
+#        [76.2, -334.3],
+#        [-50.8, -334.3],
+#        [-76.2, -308.9],
+#        [-76.2, -283.5],
+# ]
+# layer = "BL_F_Cu"
+# width = 2.5
+
+# # reset button RST
+# [[routes.reset_rst]]
+# points = [
+#        [-31.0, 18.5],
+#        [31.0, 18.5],
+#        [47.5, 2.0],
+#        [47.5, -280.2],
+#        [76.2, -308.9],
+# ]
+# layer = "BL_F_Cu"
+# width = 2.5
+
+# [[routes.battery_raw]]
+# points = [
+#        [0.0, 100.0],
+#        [0.0, -283.5],
+#        [76.2, -359.7],
+# ]
+# layer = "BL_B_Cu"
+# width = 2.5
+
+# [[routes.battery_gnd]]
+# points = [
+#        [-20.0, 100.0],
+#        [-5.0, 115.0],
+#        [5.0, 115.0],
+#        [20.0, 100.0],
+# ]
+# layer = "BL_B_Cu"
+# width = 2.5
+
+# [[routes.battery_gnd]]
+# points = [
+#        [-20.0, 100.0],
+#        [-50.0, 70.0],
+#        [-50.0, 0.5],
+#        [-31.0, -18.5],
+# ]
+# layer = "BL_F_Cu"
+# width = 2.5

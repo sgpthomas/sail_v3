@@ -1,0 +1,442 @@
+units:
+  kx: u
+  ky: u
+  px: kx + 4
+  py: ky + 4
+  dpx: kx + 8
+  dpy: ky + 8
+  pl: 13.95
+  # Defaults to M2 Screws
+  screwSize: 1.5
+  standoffSize: 2.5
+  pinkyStag: 4
+  idxStag: 2.5
+
+points:
+  zones:
+    matrix:
+      key:
+        padding: 1ky
+        spread: 1kx
+      anchor:
+        shift: [100, -100]
+      columns:
+        outer:
+          key:
+            column_net: P6
+        pinky:
+          key:
+            column_net: P5
+        ring:
+          key:
+            stagger: pinkyStag
+            column_net: P4
+        middle:
+          key:
+            stagger: pinkyStag
+            column_net: P3
+        index:
+          key:
+            stagger: -idxStag
+            column_net: P2
+        inner:
+          key:
+            stagger: -idxStag
+            column_net: P1
+      rows:
+        bottom:
+          row_net: P10
+        home:
+          row_net: P16
+        num:
+          row_net: P0
+    thumbs:
+      key:
+        spread: 1.125kx
+      anchor:
+        ref: matrix_inner_bottom
+        shift: [-1.5kx, -1ky]
+      columns:
+        mod:
+          key.column_net: P3
+        layer:
+          key.column_net: P2
+        space:
+          key.column_net: P1
+      rows:
+        cluster:
+          splay: -10
+          row_net: P14
+
+outlines:
+  keys:
+    - what: rectangle
+      where: true
+      size: [pl, pl]
+  controller:
+    - what: rectangle
+      where: matrix_inner_num
+      size: [14.3, 36.3]
+      adjust.shift: [20, -13 + idxStag]
+  battery_reset:
+    - what: rectangle
+      where: matrix_inner_num
+      size: [14.3, 36.3]
+      adjust.shift: [20, -54]
+  
+
+  board:
+    - what: polygon
+      operation: stack
+      fillet: 1
+      points:
+        - ref: matrix_outer_num
+          shift: [-0.5px, 0.5py]
+
+        - ref: matrix_ring_num
+          shift: [-0.5px, 0.5py - pinkyStag]
+        - ref: matrix_ring_num
+          shift: [-0.5px, 0.5py]
+
+        - ref: matrix_middle_num
+          shift: [-0.5px, 0.5py - pinkyStag]
+        - ref: matrix_middle_num
+          shift: [-0.5px, 0.5py]
+        - ref: matrix_middle_num
+          shift: [0.5px, 0.5py]
+        - ref: matrix_middle_num
+          shift: [0.5px, 0.5py - idxStag]
+
+        - ref: matrix_index_num
+          shift: [0.5px, 0.5py]
+        - ref: matrix_index_num
+          shift: [0.5px, 0.5py - idxStag]
+
+        - ref: matrix_inner_num
+          shift: [1.25px + 2, 0.5py]
+
+        - ref: thumbs_space_cluster
+          shift: [0.5px, 0.5py + 5]
+
+        - ref: thumbs_space_cluster
+          shift: [0.5px, -0.5py]
+
+        - ref: thumbs_layer_cluster
+          shift: [0.5px, -0.5py]
+
+        - ref: thumbs_mod_cluster
+          shift: [0.5px, -0.5py]
+        - ref: thumbs_mod_cluster
+          shift: [-0.5px, -0.5py]
+
+        - ref: matrix_ring_bottom
+          shift: [0.5px, -0.5py - pinkyStag]
+
+        - ref: matrix_pinky_bottom
+          shift: [0.5px, -0.5py]
+
+        - ref: matrix_outer_bottom
+          shift: [-0.5px, -0.5py]
+
+  hole_top_left:
+    - what: circle
+      where: matrix_outer_num
+      radius: 2.2
+      adjust.shift: [0.5kx, -0.5ky]
+  hole_bot_left:
+    - what: circle
+      where: matrix_outer_bottom
+      radius: 2.2
+      adjust.shift: [0.5kx, 0.5ky]
+  hole_top_right:
+    - what: circle
+      where: matrix_inner_num
+      radius: 2.2
+      adjust.shift: [0.3kx, -0.5ky]
+  hole_bot_right:
+    - what: circle
+      where: matrix_inner_bottom
+      radius: 2.2
+      adjust.shift: [0.3kx, -0.75ky]
+  hole_middle:
+    - what: circle
+      where: matrix_middle_home
+      radius: 2.2
+      adjust.shift: [0.5kx, -0.5ky]
+
+  plate:
+    - what: outline
+      name: board
+    - what: outline
+      name: keys
+      operation: subtract
+    - what: outline
+      name: controller
+      operation: subtract
+    - what: outline
+      name: battery_reset
+      operation: subtract
+    - what: outline
+      name: hole_top_left
+      operation: subtract
+    - what: outline
+      name: hole_bot_left
+      operation: subtract
+    - what: outline
+      name: hole_top_right
+      operation: subtract
+    - what: outline
+      name: hole_bot_right
+      operation: subtract
+    - what: outline
+      name: hole_middle
+      operation: subtract
+
+  xlBoard:
+    - what: polygon
+      operation: stack
+      fillet: 2
+      points:
+        - ref: matrix_outer_num
+          shift: [-0.5dpx, 0.5dpy]
+        - ref: matrix_middle_num
+          shift: [0, 0.5dpy]
+        - ref: matrix_inner_num
+          shift: [1.25dpx + 2, 0.5dpy]
+        - ref: thumbs_space_cluster
+          shift: [0.5dpx + 2, 0.5dpy]
+        - ref: thumbs_space_cluster
+          shift: [0.5dpx, -0.5dpy]
+        - ref: thumbs_mod_cluster
+          shift: [-0.5dpx, -0.5dpy]
+        - ref: matrix_pinky_bottom
+          shift: [0.5dpx, -0.5dpy]
+        - ref: matrix_outer_bottom
+          shift: [-0.5dpx, -0.5dpy]
+  mounting:
+  - what: circle
+    radius: screwSize
+    where:
+      ref: [matrix_outer_num]
+      shift: [0.5kx, -0.5ky]
+  - what: circle
+    radius: screwSize
+    where:
+      ref: [matrix_outer_bottom]
+      shift: [0.5kx, 0.5ky]
+  - what: circle
+    radius: screwSize
+    where:
+      ref: [matrix_inner_num]
+      shift: [0.3kx, -0.5ky]
+  - what: circle
+    radius: screwSize
+    where:
+      ref: [matrix_inner_bottom]
+      shift: [0.3kx, -0.75ky]
+  - what: circle
+    radius: screwSize
+    where:
+      ref: [matrix_middle_home]
+      shift: [0.5kx, -0.5ky]
+  standoffs:
+  - what: circle
+    radius: standoffSize
+    where:
+      ref: [matrix_outer_num]
+      shift: [0.5kx, -0.5ky]
+  - what: circle
+    radius: standoffSize
+    where:
+      ref: [matrix_outer_bottom]
+      shift: [0.5kx, 0.5ky]
+  - what: circle
+    radius: standoffSize
+    where:
+      ref: [matrix_inner_num]
+      shift: [0.3kx, -0.5ky]
+  - what: circle
+    radius: standoffSize
+    where:
+      ref: [matrix_inner_bottom]
+      shift: [0.3kx, -0.75ky]
+  - what: circle
+    radius: standoffSize
+    where:
+      ref: [matrix_middle_home]
+      shift: [0.5kx, -0.5ky]
+
+pcbs:
+  test:
+    outlines:
+      main:
+        outline: board
+    footprints:
+      choc_hotswap:
+        what: chocv3
+        where: true
+        params:
+          keycaps: true
+          reverse: true
+          hotswap: true
+          from: "{{column_net}}"
+          to: "{{colrow}}"
+      diode:
+        what: diode
+        where: true
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+        adjust:
+          shift: [0, -5]
+      via:
+        what: via
+        where: true
+        params:
+          net: "{{column_net}}"
+        adjust:
+          shift: [0, 3.5]
+      promicro:
+        what: promicro
+        params:
+          orientation: "up"
+        where:
+          ref: matrix_inner_num
+          shift: [20, -13 + idxStag]
+          rotate: -90
+      trackball_mini:
+        what: pimoroni_trackball
+        where:
+          ref: matrix_inner_bottom
+          shift: [19, -1.5]
+          rotate: 90
+        params:
+          SDA: P8
+          SCL: P6
+          text_pos: 5
+          # https://github.com/mwandzik/zmk-driver-pim447
+          # INT: nothing?
+          # https://www.reddit.com/r/ErgoMechKeyboards/comments/pxbaw0/pimoroni_pim447_trackball_support_in_zmk_firmware/
+
+      rotatary_encoder:
+        what: THQWGD001
+        where:
+          ref: matrix_inner_bottom
+          shift: [19.5, -2]
+        params:
+          A: P7
+          B: P9
+        
+      # TODO: scroll wheel support
+      # https://github.com/Taro-Hayashi/THQWGD001?tab=readme-ov-file
+
+      kailh_mute_button:
+        what: kailh_mute_button
+        where:
+          ref: matrix_middle_bottom
+          shift: [-0.165px, -0.625py]
+        params:
+          from: GND
+          to: RST
+      jstph:
+        what: jstph2
+        where:
+          ref: matrix_inner_num
+          shift: [22, -56]
+          rotate: 90
+        params:
+          side: F
+          pos: B+
+          neg: GND
+      toggle_front:
+        what: slider
+        where:
+          ref: matrix_ring_bottom
+          shift: [0, -0.5py - 1.5]
+          rotate: 180
+        params:
+          side: F
+          from: B+
+          to: RAW
+      toggle_back:
+        what: slider
+        where:
+          ref: matrix_ring_bottom
+          shift: [0, -0.5py - 1.5]
+          rotate: 180
+        params:
+          side: B
+          from: B+
+          to: RAW
+
+      mounting_top_left:
+        what: mountinghole
+        where:
+          ref: [matrix_outer_num]
+          shift: [0.5kx, -0.5ky]
+      mounting_bot_left:
+        what: mountinghole
+        where:
+          ref: [matrix_outer_bottom]
+          shift: [0.5kx, 0.5ky]
+      mounting_top_right:
+        what: mountinghole
+        where:
+          ref: [matrix_inner_num]
+          shift: [0.3kx, -0.5ky]
+      mounting_bot_right:
+        what: mountinghole
+        where:
+          ref: [matrix_inner_bottom]
+          shift: [0.3kx, -0.75ky]
+      mounting_middle:
+        what: mountinghole
+        where:
+          ref: [matrix_middle_home]
+          shift: [0.5kx, -0.5ky]
+
+cases:
+  _bottom:
+    - name: board
+      extrude: 1
+  _xlBottom:
+    - name: xlBoard
+      extrude: 1
+  _outerWall:
+    - name: xlBoard
+      extrude: 5
+  _innerWall:
+    - name: board
+      extrude: 5
+  _wall:
+    - what: case
+      name: _outerWall
+      operation: add
+    - what: case
+      name: _innerWall
+      operation: subtract
+  _holes:
+    - name: mounting
+      extrude: 4
+  _standoffs:
+    - name: standoffs
+      extrude: 4
+  case:
+    - what: case
+      name: _standoffs
+      operation: add
+    - what: case
+      name: _holes
+      operation: subtract
+    - what: case
+      name: _xlBottom
+      operation: add
+    - what: case
+      name: _wall
+      operation: add
+  _keys:
+    - name: keys
+      extrude: 1.3
+  plate:
+    - name: plate
+      extrude: 2.2
