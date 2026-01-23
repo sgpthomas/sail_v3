@@ -76,24 +76,12 @@ layer = "BL_B_Cu"
 width = 2.5
 
 [[routes.connect_x]]
-points = [
-       [-38.1, 50.0],
-       [-18.1, 70.0],
-       [131.9, 70.0],
-       [151.9, 50.0],
-       [171.9, 70.0],
-       [296.9, 70.0],
-       [341.9, 25.0],
-       [369.4, 52.5],
-       [479.4, 52.5],
-       [531.9, 0.0],
-       [559.4, 27.5],
-       [719.4, 27.5],
-       [746.9, 50.0],
-       [911.9, 50.0],
+waypoints = [
+          [-38.1, 50.0],
+          [-5, 68.0],
+          [151.9, 50.0]
 ]
-layer = "BL_F_Cu"
-width = 2.5
+routing_rules = { angle = 45, layer = "BL_F_Cu", width = 2.5, min_bend_distance = 50.0 }
 # start = [1000.0, 430.0]
 # distance = 190.0
 # rows = 4
@@ -148,9 +136,9 @@ rows = ["top", "home", "bottom"]
 from = 0
 rules = [
       "key",
-      "diode",
+      # "diode",
       "vias",
-      # "connect_x"
+      "connect_x"
       ]
 
 [[column.outer.applications]]

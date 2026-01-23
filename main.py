@@ -23,6 +23,180 @@ def clear_all_tracks(board):
         print("No tracks to remove.")
 
 
+def is_valid_angle(angle: float, constraint: float = 45) -> bool:
+    """Check if angle aligns with 45° or 90° constraint."""
+    angle = angle % 180
+    if constraint == 45:
+        valid_angles = [0, 45, 90, 135]
+        return any(abs(angle - valid) < 1.0 for valid in valid_angles)
+    elif constraint == 90:
+        valid_angles = [0, 90]
+        return any(abs(angle - valid) < 1.0 for valid in valid_angles)
+    return False
+
+
+def angle_to_target(start: Vector2, end: Vector2) -> float:
+    """Calculate angle from start to end point (0° = right, 90° = up)."""
+    dy = -(end.y - start.y)
+    dx = end.x - start.x
+    return math.degrees(math.atan2(dy, dx))
+
+
+def route_between_targets(
+    start: Vector2,
+    end: Vector2,
+    angle_constraint: float = 45,
+    min_bend: float = 5000000.0,
+    diagonal_first: bool = True
+) -> List[Vector2]:
+    """
+    Generate path between two points using 45°/90° angles.
+    
+    Args:
+        diagonal_first: If True, do diagonal then horizontal/vertical.
+                       If False, do horizontal/vertical then diagonal.
+    """
+    path = [start]
+    
+    dx = end.x - start.x
+    dy = end.y - start.y
+    
+    # Direct line cases
+    if abs(dy) < 1.0:  # Horizontal
+        path.append(end)
+        return path
+    
+    if abs(dx) < 1.0:  # Vertical
+        path.append(end)
+        return path
+    
+    if abs(abs(dx) - abs(dy)) < 2.0:  # Perfect 45° diagonal
+        path.append(end)
+        return path
+    
+    dir_x = 1 if dx > 0 else -1
+    dir_y = 1 if dy > 0 else -1
+    diagonal = min(abs(dx), abs(dy))
+    
+    if diagonal_first:
+        # Diagonal first, then horizontal/vertical
+        bend = Vector2.from_xy(
+            int(start.x + diagonal * dir_x),
+            int(start.y + diagonal * dir_y)
+        )
+    else:
+        # Horizontal/vertical first, then diagonal
+        if abs(dx) > abs(dy):
+            # More horizontal: go horizontal first
+            horizontal_dist = abs(dx) - abs(dy)
+            bend = Vector2.from_xy(
+                int(start.x + horizontal_dist * dir_x),
+                int(start.y)
+            )
+        else:
+            # More vertical: go vertical first
+            vertical_dist = abs(dy) - abs(dx)
+            bend = Vector2.from_xy(
+                int(start.x),
+                int(start.y + vertical_dist * dir_y)
+            )
+    
+    path.append(bend)
+    path.append(end)
+    return path
+
+
+def merge_collinear_points(points: List[Vector2]) -> List[Vector2]:
+    """Remove intermediate points that lie on the same line."""
+    if len(points) < 3:
+        return points
+    
+    result = [points[0]]
+    
+    for i in range(1, len(points) - 1):
+        prev = result[-1]
+        curr = points[i]
+        next_pt = points[i + 1]
+        
+        dx1 = curr.x - prev.x
+        dy1 = curr.y - prev.y
+        dx2 = next_pt.x - curr.x
+        dy2 = next_pt.y - curr.y
+        
+        cross = dx1 * dy2 - dy1 * dx2
+        
+        if abs(cross) > 1.0:
+            result.append(curr)
+    
+    result.append(points[-1])
+    return result
+
+
+def deseialize_waypoints(
+    waypoint_data: dict,
+    routing_rules: dict
+) -> List[Track]:
+    """Generate routes from sparse waypoint definition."""
+    waypoints = waypoint_data["waypoints"]
+    angle = routing_rules.get("angle", 45)
+    layer_str = routing_rules.get("layer", "BL_F_Cu")
+    width = routing_rules.get("width", 2.5)
+    min_bend_mm = routing_rules.get("min_bend_distance", 50.0)
+    net_name = routing_rules.get("net")
+    
+    layer_enum = BoardLayer.BL_F_Cu if layer_str == "BL_F_Cu" else BoardLayer.BL_B_Cu
+    min_bend = int(min_bend_mm * MM)
+    
+    full_points = []
+    
+    for i in range(len(waypoints) - 1):
+        start = Vector2.from_xy(int(waypoints[i][0] * MM), int(waypoints[i][1] * MM))
+        end = Vector2.from_xy(int(waypoints[i+1][0] * MM), int(waypoints[i+1][1] * MM))
+        
+        # Determine optimal routing strategy based on Y direction changes
+        # If going toward a Y-extreme waypoint, use diagonal_first=True to end with horizontal
+        # If leaving a Y-extreme waypoint, use diagonal_first=False to start with horizontal
+        diagonal_first = True
+        if i > 0:
+            prev_y = waypoints[i-1][1]
+            curr_y = waypoints[i][1]
+            next_y = waypoints[i+1][1]
+            # Check if current waypoint is a Y-extreme (peak or valley)
+            is_peak = curr_y >= prev_y and curr_y >= next_y
+            is_valley = curr_y <= prev_y and curr_y <= next_y
+            if is_peak or is_valley:
+                # We're leaving an extreme - start with horizontal to merge with incoming
+                diagonal_first = False
+        
+        segment_path = route_between_targets(start, end, angle, min_bend, diagonal_first)
+        if i == 0:
+            full_points.extend(segment_path)
+        else:
+            full_points.extend(segment_path[1:])
+    
+    full_points = merge_collinear_points(full_points)
+    
+    tracks = []
+    for idx in range(len(full_points) - 1):
+        p1 = full_points[idx]
+        p2 = full_points[idx + 1]
+        
+        track = Track()
+        track.start = p1
+        track.end = p2
+        track.width = int(width * MM)
+        track.layer = layer_enum
+        
+        if net_name is not None:
+            net = Net()
+            net.name = net_name
+            track.net = net
+        
+        tracks.append(track)
+    
+    return tracks
+
+
 def main():
     try:
         kicad = KiCad()
@@ -72,6 +246,8 @@ def serialize_selection(things):
         elif isinstance(thing, FootprintInstance):
             offset = thing.position
 
+    if offset is None:
+        offset = Vector2.from_xy(0, 0)
     serialize_tracks(tracks, offset=offset)
 
 
@@ -174,7 +350,11 @@ class Config:
         with Path(name).open("rb") as f:
             config = tomllib.load(f)
             for (path_name, desc) in config.get("routes", {}).items():
-                self.routes[path_name] += [deseialize_path(d) for d in desc]
+                for d in desc:
+                    if "waypoints" in d and "routing_rules" in d:
+                        self.routes[path_name] += [deseialize_waypoints(d, d["routing_rules"])]
+                    elif "points" in d:
+                        self.routes[path_name] += [deseialize_path(d)]
 
             for application in config.get("apply", []):
                 self.applications.append(application)
