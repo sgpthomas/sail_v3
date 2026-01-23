@@ -23,14 +23,17 @@ points:
       columns:
         outer:
           key:
-            column_net: P6
+            column_net: P21
+            splay: 0
         pinky:
           key:
-            column_net: P5
+            column_net: P20
+            splay: 0
         ring:
           key:
             stagger: pinkyStag
-            column_net: P4
+            column_net: P19
+            splay: 0
         middle:
           key:
             stagger: pinkyStag
@@ -45,9 +48,9 @@ points:
             column_net: P1
       rows:
         bottom:
-          row_net: P10
+          row_net: P15
         home:
-          row_net: P16
+          row_net: P18
         num:
           row_net: P0
     thumbs:
@@ -58,11 +61,11 @@ points:
         shift: [-1.5kx, -1ky]
       columns:
         mod:
-          key.column_net: P3
+          key.column_net: P1
         layer:
           key.column_net: P2
         space:
-          key.column_net: P1
+          key.column_net: P3
       rows:
         cluster:
           splay: -10
@@ -311,12 +314,40 @@ pcbs:
           shift: [19, -1.5]
           rotate: 90
         params:
-          SDA: P8
-          SCL: P6
-          text_pos: 5
+          SDA: P5
+          SCL: P4
+          INT: P6
+          pad_pos: 5
           # https://github.com/mwandzik/zmk-driver-pim447
-          # INT: nothing?
           # https://www.reddit.com/r/ErgoMechKeyboards/comments/pxbaw0/pimoroni_pim447_trackball_support_in_zmk_firmware/
+      trackball_via1:
+        what: via
+        where:
+          ref: matrix_inner_bottom
+          shift: [22, -1.5]
+        params:
+          net: P6
+      trackball_via2:
+        what: via
+        where:
+          ref: matrix_inner_bottom
+          shift: [26, -1.5]
+        params:
+          net: P4
+      trackball_via3:
+        what: via
+        where:
+          ref: matrix_inner_bottom
+          shift: [27.25, -1.5]
+        params:
+          net: P5
+      trackball_via4:
+        what: via
+        where:
+          ref: matrix_inner_bottom
+          shift: [28.5, -1.5]
+        params:
+          net: VCC
 
       rotatary_encoder:
         what: THQWGD001
@@ -324,8 +355,8 @@ pcbs:
           ref: matrix_inner_bottom
           shift: [19.5, -2]
         params:
-          A: P7
-          B: P9
+          A: P10
+          B: P16
         
       # TODO: scroll wheel support
       # https://github.com/Taro-Hayashi/THQWGD001?tab=readme-ov-file
@@ -342,7 +373,7 @@ pcbs:
         what: jstph2
         where:
           ref: matrix_inner_num
-          shift: [22, -56]
+          shift: [20, -56]
           rotate: 90
         params:
           side: F
@@ -368,6 +399,20 @@ pcbs:
           side: B
           from: B+
           to: RAW
+      toggle_via_bplus:
+        what: via
+        where:
+          ref: matrix_ring_bottom
+          shift: [0, -0.5py + 3]
+        params:
+          net: "B+"
+      toggle_via_raw:
+        what: via
+        where:
+          ref: matrix_ring_bottom
+          shift: [0, -0.5py + 2]
+        params:
+          net: "RAW"
 
       mounting_top_left:
         what: mountinghole

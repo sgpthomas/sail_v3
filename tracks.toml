@@ -1,8 +1,10 @@
 [[routes.key]]
 points = [
-       [16.5, 50.0],
-       [4.75, 50.0],
        [-82.75, -37.5],
+       [-82.75, 2.25],
+       [-52.5, 32.5],
+       [-1.0, 32.5],
+       [16.5, 50.0],
 ]
 layer = "BL_F_Cu"
 width = 2.5
@@ -79,9 +81,42 @@ width = 2.5
 waypoints = [
           [-38.1, 50.0],
           [-5, 68.0],
-          [151.9, 50.0]
 ]
 routing_rules = { angle = 45, layer = "BL_F_Cu", width = 2.5, min_bend_distance = 50.0 }
+
+[[routes.connect_inner_num_p0]]
+points = [
+       [-16.5, 50.0],
+       [-3.715, 62.785],
+       [51.715, 62.785],
+       [123.8, -9.3],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.connect_inner_home_p18]]
+points = [
+       [-16.5, 50.0],
+       [3.5, 70.0],
+       [159.3, 70.0],
+       [276.2, -46.9],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.connect_inner_bottom_p15]]
+points = [
+       [-16.5, 50.0],
+       [-3.715, 62.785],
+       [67.215, 62.785],
+       [100.0, 30.0],
+       [100.0, -95.0],
+       [120.0, -115.0],
+       [179.7, -115.0],
+       [276.2, -211.5],
+]
+layer = "BL_B_Cu"
+width = 2.5
 # start = [1000.0, 430.0]
 # distance = 190.0
 # rows = 4
@@ -136,10 +171,83 @@ rows = ["top", "home", "bottom"]
 from = 0
 rules = [
       "key",
-      # "diode",
-      "vias",
-      "connect_x"
-      ]
+      "diode",
+      "vias"
+]
+
+[[column.pinky.applications]]
+from = 0
+rules = [
+      "key",
+      "diode",
+      "vias"
+]
+
+[[column.ring.applications]]
+from = 0
+rules = [
+      "key",
+      "diode",
+      "vias"
+]
+
+[[column.middle.applications]]
+from = 0
+rules = [
+      "key",
+      "diode",
+      "vias"
+]
+
+[[column.index.applications]]
+from = 0
+rules = [
+      "key",
+      "diode",
+      "vias"
+]
+
+[[column.inner.applications]]
+from = 0
+rules = [
+      "key",
+      "diode",
+      "vias"
+]
+
+[[column.outer.applications]]
+waypoint_end = "pinky"
+rules = ["connect_x"]
+
+[[column.pinky.applications]]
+waypoint_end = "ring"
+rules = ["connect_x"]
+
+[[column.ring.applications]]
+waypoint_end = "middle"
+rules = ["connect_x"]
+
+[[column.middle.applications]]
+waypoint_end = "index"
+rules = ["connect_x"]
+
+[[column.index.applications]]
+waypoint_end = "inner"
+rules = ["connect_x"]
+
+[[column.inner.applications]]
+from = 0
+to = 1
+rules = ["connect_inner_num_p0"]
+
+[[column.inner.applications]]
+from = 1
+to = 2
+rules = ["connect_inner_home_p18"]
+
+[[column.inner.applications]]
+from = 2
+rules = ["connect_inner_bottom_p15"]
 
 [[column.outer.applications]]
 from = 1
@@ -200,11 +308,6 @@ rules = ["connect_y"]
 # rules = ["connect_y"]
 
 # [[column.middle.applications]]
-# from = 0
-# to = 1
-# rules = ["middle_p3"]
-
-# [[column.middle.applications]]
 # from = 3
 # to = 4
 # rules = ["connect_cluster"]
@@ -257,27 +360,188 @@ rules = ["connect_y"]
 # to = 4
 # rules = ["bottom_p10", "connect_cluster"]
 
+[[routes.connect_cluster_p1]]
+points = [
+       [206.84184, -288.28745],
+       [217.99521, -225.03328],
+       [186.55472, -180.13152],
+       [-185.33582, -114.55716],
+       [-197.92739, -96.57454],
+       [-190.11322, -52.25817],
+       [-145.42994, -27.38222],
+       [-114.69946, 43.51444],
+       [-68.478, 43.47801],
+       [-31.23994, 6.23999],
+       [-31.23996, -57.99002],
+]
+layer = "BL_B_Cu"
+width = 2.5
 
-# [[apply]]
-# at = [1665.0, 1190.0]
-# col = "mod"
-# row = "cluster"
-# rules = ["key", "diode", "vias"]
-# rotation = 10
+[[routes.connect_cluster_p2]]
+points = [
+       [-31.23998, -57.98997],
+       [-31.23999, 6.24004],
+       [-70.0, 45.00004],
+       [-70.00002, 87.81071],
+       [-302.33365, 129.99424],
+       [-361.99273, 40.20545],
+       [-411.89091, 21.69149],
+       [-427.67169, -22.54289],
+       [-416.21345, -47.11529],
+       [-257.40004, -104.91862],
+       [-221.988, -180.86011],
+       [-243.95592, -241.21655],
+]
+layer = "BL_B_Cu"
+width = 2.5
 
-# [[apply]]
-# at = [1875.50266, 1227.1173]
-# col = "mod"
-# row = "cluster"
-# rules = ["key", "diode", "vias"]
-# rotation = 20
+[[routes.connect_cluster_p3]]
+points = [
+       [-669.68397, -84.72277],
+       [-637.56902, -29.09801],
+       [-660.4189, 56.17901],
+       [-615.4538, 134.06091],
+       [-563.31277, 144.37175],
+       [-487.91211, 224.96956],
+       [-259.84972, 141.96162],
+       [-69.99999, 89.87837],
+       [-69.99998, 45.00004],
+       [-31.23997, 6.24001],
+       [-31.24001, -57.98998],
+]
+layer = "BL_B_Cu"
+width = 2.5
 
-# [[apply]]
-# at = [2076.36195, 1300.2241]
-# col = "mod"
-# row = "cluster"
-# rules = ["key", "diode", "vias"]
-# rotation = 30
+[[routes.connect_x_mod_layer]]
+points = [
+       [-38.1, 49.99999],
+       [-20.9392, 67.16079],
+       [143.01003, 67.16079],
+       [167.54643, 42.62439],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.connect_x_layer_space]]
+points = [
+       [-16.5, 49.99998],
+       [-3.71499, 62.78499],
+       [147.38578, 62.785],
+       [167.54639, 42.62436],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.space_cluster_p14]]
+points = [
+       [-16.49998, 50.00004],
+       [-1.78538, 64.71463],
+       [51.76102, 64.71461],
+       [96.76101, 19.71462],
+       [96.76101, -164.30617],
+       [-91.38836, -490.19043],
+       [-113.39847, -496.08801],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[apply]]
+at = [1665.0, 1160.0]
+col = "mod"
+row = "cluster"
+rules = ["key", "diode", "vias", "connect_cluster_p1", "connect_x_mod_layer"]
+rotation = 10
+
+[[apply]]
+at = [1875.50266, 1197.1173]
+col = "mod"
+row = "cluster"
+rules = ["key", "diode", "vias", "connect_cluster_p2", "connect_x_layer_space"]
+rotation = 20
+
+[[apply]]
+at = [2076.36195, 1270.2241]
+col = "mod"
+row = "cluster"
+rules = ["key", "diode", "vias", "connect_cluster_p3", "space_cluster_p14"]
+rotation = 30
+
+# POWER SWITCH
+[[routes.battery_plus]]
+points = [
+       [770.0, 70.0],
+       [832.50002, 70.0],
+       [847.66677, 126.60308],
+       [750.43977, 295.0052],
+       [716.28913, 304.15585],
+       [569.58943, 234.00283],
+       [382.97547, 181.33816],
+       [155.57021, 141.80072],
+       [124.3222, 21.03907],
+       [76.82219, -21.46093],
+       [22.5, -21.46093],
+       [22.5, -20.75001],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.battery_raw]]
+points = [
+       [7.5, -20.75],
+       [7.5, -23.02001],
+       [35.94092, -51.46093],
+       [629.32219, -51.46093],
+       [660.0, -82.13874],
+       [660.0, -542.5],
+       [697.5, -580.0],
+       [835.0, -580.0],
+       [846.2, -568.79999],
+       [846.2, -534.7],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.toggle_via_raw]]
+points = [
+       [7.5, -25],
+       [0.0, -35.0],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.toggle_via_raw]]
+points = [
+       [-7.5, -25],
+       [0.0, -35.0],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.toggle_via_bplus]]
+points = [
+       [-22.5, -22.5],
+       [0.0, -45.0],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.toggle_via_bplus]]
+points = [
+       [22.5, -22.5],
+       [0.0, -45.0],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[apply]]
+at = [1380.0, 1090.0]
+rules = ["battery_plus", "toggle_via_bplus"]
+net = "B+"
+
+[[apply]]
+at = [1380.0, 1090.0]
+rules = ["battery_raw", "toggle_via_raw"]
+net = "RAW"
 
 # [[apply]]
 # at = [2076.36195, 1300.2241]
@@ -350,164 +614,378 @@ rules = ["connect_y"]
 # layer = "BL_B_Cu"
 # width = 2.5
 
-# # index to P2
-# [[routes.index_p2]]
-# points = [
-#        [-32.75, -59.5],
-#        [-13.99, -78.26],
-#        [245.8881, -78.26],
-#        [325.823, 1.6749],
-#        [325.823, 104.877],
-#        [313.8, 116.9],
-# ]
-# layer = "BL_B_Cu"
-# width = 2.5
 
-# # inner to P1
-# [[routes.inner_p1]]
-# points = [
-#        [-32.75, -59.5],
-#        [-13.99, -78.26],
-#        [74.51, -78.26],
-#        [123.8, -28.97],
-#        [123.8, -9.7],
-# ]
-# layer = "BL_B_Cu"
-# width = 2.5
+# inner to P1
+[[routes.inner_p1]]
+points = [
+       [-32.75, -59.5],
+       [-13.99, -78.26],
+       [80.24, -78.26],
+       [123.8, -34.7],
+]
+layer = "BL_B_Cu"
+width = 2.5
 
-# [[routes.num_p0]]
-# points = [
-#        [-38.1, 50.0],
-#        [-25.315, 62.785],
-#        [76.715, 62.785],
-#        [123.8, 15.7],
-# ]
-# layer = "BL_F_Cu"
-# width = 2.5
+[[column.inner.applications]]
+from = 0
+to = 1
+rules = ["inner_p1"]
 
-# [[routes.top_p9]]
-# points = [
-#        [-38.1, 50.0],
-#        [-8.4, 79.7],
-#        [123.8, 79.7],
-# ]
-# layer = "BL_F_Cu"
-# width = 2.5
+# index -> p2
+[[routes.index_p2]]
+points = [
+       [-32.75, -59.5],
+       [-11.76, -80.49],
+       [88.1319, -80.49],
+       [110.6319, -57.99],
+       [282.51309, -57.99],
+       [325.823, -14.68009],
+       [325.823, 79.877],
+       [313.8, 91.9],
+]
+layer = "BL_B_Cu"
+width = 2.5
 
-# [[routes.home_p16]]
-# points = [
-#        [-38.1, 50.0],
-#        [6.9, 95.0],
-#        [217.5, 95.0],
-#        [264.177, 48.323],
-#        [264.177, -123.677],
-#        [276.2, -135.7],
-# ]
-# layer = "BL_F_Cu"
-# width = 2.5
+[[column.index.applications]]
+from = 0
+to = 1
+rules = ["index_p2"]
 
-# [[routes.bottom_p10]]
-# points = [
-#        [-38.1, 50.0],
-#        [-25.315, 62.785],
-#        [74.715, 62.785],
-#        [276.2, -138.7],
-#        [276.2, -300.3],
-# ]
-# layer = "BL_F_Cu"
-# width = 2.5
+# middle -> p3
+[[routes.middle_p3]]
+points = [
+       [-32.75, -59.5],
+       [-12.25, -80.0],
+       [90.0, -80.0],
+       [110.0, -60.0],
+       [280.0, -60.0],
+       [302.5, -37.5],
+       [474.38119, -37.5],
+       [520.333, 8.45181],
+       [520.333, 125.767],
+       [503.8, 142.3],
+]
+layer = "BL_B_Cu"
+width = 2.5
 
-# [[routes.cluster_p14]]
-# points = [
-#        [-57.99557, 24.25126],
-#        [-77.62842, 4.6184],
-#        [-77.62842, -196.45763],
-#        [161.86105, -435.9471],
-#        [161.86105, -639.30111],
-#        [149.83805, -651.32411],
-# ]
-# layer = "BL_F_Cu"
-# width = 2.5
+[[column.middle.applications]]
+from = 0
+to = 1
+rules = ["middle_p3"]
 
-# [[routes.connect_cluster]]
-# points = [
-#        [0.0, -35.0],
-#        [17.5, -35.0],
-#        [40.0, -12.5],
-#        [40.0, 10.0],
-#        [0.0, 50.0],
-#        [0.0, 102.63735],
-# ]
-# layer = "BL_B_Cu"
-# width = 2.5
+[[routes.ring_p19]]
+points = [
+       [-32.75, -59.5],
+       [-13.99, -78.26],
+       [85.76, -78.26],
+       [132.01, -124.51],
+       [281.8681, -124.51],
+       [301.8681, -104.51],
+       [471.8681, -104.51],
+       [494.3681, -82.01],
+       [666.24929, -82.01],
+       [822.99, 74.73072],
+       [822.99, 104.49],
+       [846.2, 127.7],
+]
+layer = "BL_B_Cu"
+width = 2.5
 
-# [[apply]]
-# at = [2150.0, 780.0]
-# rules = ["reset_gnd", "battery_gnd"]
-# net = "GND"
+[[column.ring.applications]]
+from = 0
+to = 1
+rules = ["ring_p19"]
 
-# [[apply]]
-# at = [2150.0, 780.0]
-# rules = ["reset_rst"]
-# net = "RST"
+[[routes.pinky_p20]]
+points = [
+       [-32.75, -59.5],
+       [-13.99, -78.26],
+       [80.76, -78.26],
+       [125.27, -122.77],
+       [273.8919, -122.77],
+       [320.1419, -169.02],
+       [473.7362, -169.02],
+       [493.7362, -149.02],
+       [663.7362, -149.02],
+       [686.2362, -126.52],
+       [858.11739, -126.52],
+       [1017.5, 32.86261],
+       [1017.5, 50.0],
+       [1029.8, 62.3],
+       [1036.2, 62.3],
+]
+layer = "BL_B_Cu"
+width = 2.5
 
-# [[apply]]
-# at = [2150.0, 780.0]
-# rules = ["battery_raw"]
-# net = "RAW"
+[[column.pinky.applications]]
+from = 0
+to = 1
+rules = ["pinky_p20"]
 
-# # reset button GND
-# [[routes.reset_gnd]]
-# points = [
-#        [-31.0, -18.5],
-#        [31.0, -18.5],
-#        [31.0, -285.0],
-#        [31.0, -289.1],
-#        [76.2, -334.3],
-#        [-50.8, -334.3],
-#        [-76.2, -308.9],
-#        [-76.2, -283.5],
-# ]
-# layer = "BL_F_Cu"
-# width = 2.5
+[[routes.outer_p21]]
+points = [
+       [-32.75, -59.5],
+       [-9.48, -82.77],
+       [268.8919, -82.77],
+       [313.4019, -127.28],
+       [462.0238, -127.28],
+       [508.2738, -173.53],
+       [665.6043, -173.53],
+       [685.6043, -153.53],
+       [855.6043, -153.53],
+       [878.1043, -131.03],
+       [1049.98549, -131.03],
+       [1217.91549, 36.9],
+       [1226.2, 36.9],
+]
+layer = "BL_B_Cu"
+width = 2.5
 
-# # reset button RST
-# [[routes.reset_rst]]
-# points = [
-#        [-31.0, 18.5],
-#        [31.0, 18.5],
-#        [47.5, 2.0],
-#        [47.5, -280.2],
-#        [76.2, -308.9],
-# ]
-# layer = "BL_F_Cu"
-# width = 2.5
+[[column.outer.applications]]
+from = 0
+to = 1
+rules = ["outer_p21"]
 
-# [[routes.battery_raw]]
-# points = [
-#        [0.0, 100.0],
-#        [0.0, -283.5],
-#        [76.2, -359.7],
-# ]
-# layer = "BL_B_Cu"
-# width = 2.5
+# Reset button
+[[apply]]
+at = [1532.05, 1063.75]
+rules = ["reset_button_rst", "reset_button_gnd"]
+net = "RST"
 
-# [[routes.battery_gnd]]
-# points = [
-#        [-20.0, 100.0],
-#        [-5.0, 115.0],
-#        [5.0, 115.0],
-#        [20.0, 100.0],
-# ]
-# layer = "BL_B_Cu"
-# width = 2.5
+[[routes.reset_button_rst]]
+points = [
+       [25.0, 0.0],
+       [458.43936, 0.0],
+       [512.46, -54.02064],
+       [512.46, -514.38191],
+       [547.31809, -549.24],
+       [664.96, -549.24],
+       [675.45, -538.75],
+       [675.45, -476.35],
+       [694.15, -457.65],
+]
+layer = "BL_F_Cu"
+width = 2.5
 
-# [[routes.battery_gnd]]
-# points = [
-#        [-20.0, 100.0],
-#        [-50.0, 70.0],
-#        [-50.0, 0.5],
-#        [-31.0, -18.5],
-# ]
-# layer = "BL_F_Cu"
-# width = 2.5
+[[routes.reset_button_gnd]]
+points = [
+       [-25.0, 0.0],
+       [-6.25, -18.75],
+       [522.46, -18.75],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+# rotary encoder
+[[apply]]
+at = [2145.0, 990.0]
+rules = ["rotary_a", "rotary_b", "rotary_gnd", "rotary_gnd"]
+net = "p10"
+
+[[routes.rotary_a]]
+points = [
+       [-78.0, 25.0],
+       [-49.0, 25.0],
+       [-32.5, 8.5],
+       [-32.5, -43.28801],
+       [79.51199, -155.3],
+       [81.2, -155.3],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.rotary_b]]
+points = [
+       [-78.0, 0.0],
+       [-49.0, 0.0],
+       [-38.24, -10.76],
+       [-38.24, -61.26],
+       [81.2, -180.7],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.rotary_gnd]]
+points = [
+       [-49.0, -25.0],
+       [-78.0, -25.0],
+       [-90.49, -12.51],
+       [-90.49, 55.0],
+       [-90.49, 95.53],
+       [-36.02, 150.0],
+       [5.0, 150.0],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.rotary_gnd]]
+points = [
+       [-49.0, -25.0],
+       [-25.8, -25.0],
+       [40.85, 41.65],
+       [45.0, 45.8],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.rotary_gnd]]
+points = [
+       [5.0, 190.0],
+       [-6.76, 178.24],
+       [-6.76, 161.76],
+       [5.0, 150.0],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+# PIMORONI Trackball
+[[apply]]
+at = [2140.0, 985.0]
+rules = ["trackball"]
+net = "vcc"
+
+[[routes.trackball]]
+points = [
+       [50.0, 25.4],
+       [30.0, 5.4],
+       [30.0, -39.0219],
+       [-9.51, -78.5319],
+       [-9.51, -169.81],
+       [-66.2, -226.5],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.trackball]]
+points = [
+       [50.0, -25.4],
+       [-5.0, -80.4],
+       [-5.0, -190.7],
+       [-66.2, -251.9],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.trackball]]
+points = [
+       [50.0, -50.8],
+       [23.3, -77.5],
+       [22.5, -77.5],
+       [22.5, -289.8],
+       [86.2, -353.5],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.trackball]]
+points = [
+       [67.5, 0.0],
+       [50.0, 0.0],
+       [92.5, 42.5],
+       [92.5, 62.5],
+       [80.0, 75.0],
+       [-66.75412, 75.0],
+       [-90.98, 50.77412],
+       [-90.98, -252.52],
+       [-66.2, -277.3],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.trackball]]
+points = [
+       [50.0, -50.8],
+       [10.0, -10.8],
+       [10.0, 155.0],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.trackball]]
+points = [
+       [30.0, 0.0],
+       [30.0, -5.4],
+       [50.0, -25.4],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.trackball]]
+points = [
+       [70.0, 0.0],
+       [50.0, 0.0],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.trackball]]
+points = [
+       [82.5, 0.0],
+       [57.1, 25.4],
+       [50.0, 25.4],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.trackball]]
+points = [
+       [95.0, 0.0],
+       [95.0, 5.8],
+       [50.0, 50.8],
+]
+layer = "BL_B_Cu"
+width = 2.5
+
+[[routes.trackball]]
+points = [
+       [50.0, -50.8],
+       [50.0, -48.3],
+       [95.0, -3.3],
+       [95.0, 0.0],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.trackball]]
+points = [
+       [82.5, 0.0],
+       [57.1, -25.4],
+       [50.0, -25.4],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+## nice!nano
+[[apply]]
+at = [2150.0, 695.0]
+rules = ["mcu_gnd"]
+net = "GND"
+
+[[routes.mcu_gnd]]
+points = [
+       [76.2, -114.3],
+       [90.0, -100.5],
+       [90.0, -84.09845],
+       [81.42455, -75.523],
+       [-75.677, -75.523],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.mcu_gnd]]
+points = [
+       [-76.2, -88.9],
+       [-76.2, -63.5],
+]
+layer = "BL_F_Cu"
+width = 2.5
+
+[[routes.mcu_gnd]]
+points = [
+       [40.0, 239.2],
+       [95.0, 184.2],
+       [95.0, -95.5],
+       [76.2, -114.3],
+]
+layer = "BL_B_Cu"
+width = 2.5

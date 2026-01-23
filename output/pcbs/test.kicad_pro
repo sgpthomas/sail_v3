@@ -267,7 +267,7 @@
       },
       {
         "netclass": "Default",
-        "pattern": "P6"
+        "pattern": "P7"
       },
       {
         "netclass": "Default",
@@ -427,7 +427,7 @@
       },
       {
         "netclass": "Default",
-        "pattern": "P7"
+        "pattern": "P6"
       },
       {
         "netclass": "Default",
@@ -439,11 +439,11 @@
       },
       {
         "netclass": "Default",
-        "pattern": "P17"
+        "pattern": "INT"
       },
       {
         "netclass": "Default",
-        "pattern": "INT"
+        "pattern": "B+"
       }
     ]
   },
