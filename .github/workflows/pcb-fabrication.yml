@@ -16,6 +16,9 @@ jobs:
       - name: Install KiCad CLI
         run: |
           sudo apt-get update
+          sudo apt-get install -y software-properties-common
+          sudo add-apt-repository -y ppa:kicad/kicad-9.0-releases
+          sudo apt-get update
           sudo apt-get install -y kicad
 
       - name: Generate DRC and fabrication outputs
@@ -28,11 +31,17 @@ jobs:
           test -f output/pcbs/sailv3.kicad_pcb
           test -f output/pcbs/sailv3_34.kicad_pcb
 
-          kicad-cli pcb drc --format json --output ci_out/sailv3/drc.json --exit-code-violations output/pcbs/sailv3.kicad_pcb
+          kicad-cli version
+
+          if kicad-cli pcb --help | tr -d '\r' | grep -Eq '(^|[[:space:]])drc([[:space:]]|$)'; then
+            kicad-cli pcb drc --format json --output ci_out/sailv3/drc.json --exit-code-violations output/pcbs/sailv3.kicad_pcb
+            kicad-cli pcb drc --format json --output ci_out/sailv3_34/drc.json --exit-code-violations output/pcbs/sailv3_34.kicad_pcb
+          else
+            echo "kicad-cli on runner does not support 'pcb drc'; skipping DRC export"
+          fi
+
           kicad-cli pcb export gerbers --output ci_out/sailv3/gerbers output/pcbs/sailv3.kicad_pcb
           kicad-cli pcb export drill --output ci_out/sailv3/drill --generate-map --map-format pdf output/pcbs/sailv3.kicad_pcb
-
-          kicad-cli pcb drc --format json --output ci_out/sailv3_34/drc.json --exit-code-violations output/pcbs/sailv3_34.kicad_pcb
           kicad-cli pcb export gerbers --output ci_out/sailv3_34/gerbers output/pcbs/sailv3_34.kicad_pcb
           kicad-cli pcb export drill --output ci_out/sailv3_34/drill --generate-map --map-format pdf output/pcbs/sailv3_34.kicad_pcb
 
