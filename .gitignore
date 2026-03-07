@@ -5,6 +5,16 @@ build/
 dist/
 wheels/
 *.egg-info
+.DS_Store
 
 # Virtual environments
 .venv
+
+*.step
+*.stl
+*.dxf
+
+# KiCad files (keep PCB files)
+*.lck
+*.kicad_*
+!*.kicad_pcb
