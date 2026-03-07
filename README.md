@@ -35,6 +35,8 @@ This was my first attempt at using CAD at all to design the case. And so I made 
 
 ### 34-key layout
 
+This is a version where I just chopped off the outer column and removed the inner thumb key. I feel like the thumb keys look like they extend far down, but I like this positioning on my 42 key variant, so it's probably fine.
+
 ![sailv3_34 layout screenshot](images/sailv3-34-layout-screenshot.png)
 
 ## Quick Commands
