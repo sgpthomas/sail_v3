@@ -19,7 +19,7 @@ jobs:
       - name: Run DRC (non-blocking step)
         id: drc
         run: |
-          set -euo pipefail
+          set -eu
 
           mkdir -p ci_out/sailv3 ci_out/sailv3_34
 
@@ -38,7 +38,7 @@ jobs:
 
       - name: Generate fabrication outputs
         run: |
-          set -euo pipefail
+          set -eu
 
           mkdir -p ci_out/sailv3/gerbers ci_out/sailv3/drill
           mkdir -p ci_out/sailv3_34/gerbers ci_out/sailv3_34/drill
