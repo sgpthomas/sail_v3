@@ -25,6 +25,14 @@ Split ergonomic keyboard project built with Ergogen + KiCad.
 
 ![sailv3_34 layout screenshot](images/sailv3-34-layout-screenshot.png)
 
+## Key Parts
+
+- Reset button: `E73:SW_TACT_ALPS_SKQGABE010` footprint (`footprints/kailh_mute_button.js`) — likely ALPS `SKQGABE010` (the footprint also references E-Switch TL3342-series in its description).
+- Trackball: Pimoroni Trackball Breakout, part `PIM447` (`footprints/pimoroni_trackball.js`).
+- Encoder footprint/project: `THQWGD001` (`footprints/THQWGD001.js`) and 3D print project links:
+  - GitHub: https://github.com/Taro-Hayashi/THQWGD001
+  - Printables: https://www.printables.com/model/949835-1u-wheel-encoder-thqwgd001
+
 ## Quick Commands
 
 - `just sailv3_pcb`: generate PCB + apply routes for `sailv3`
