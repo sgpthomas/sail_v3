@@ -141,6 +141,55 @@ outlines:
         - ref: matrix_outer_bottom
           shift: [-0.5px, -0.5py]
 
+  board_34:
+    - what: polygon
+      operation: stack
+      fillet: 1
+      points:
+        - ref: matrix_pinky_num
+          shift: [-0.5px, 0.5py]
+
+        - ref: matrix_ring_num
+          shift: [-0.5px, 0.5py - pinkyStag]
+        - ref: matrix_ring_num
+          shift: [-0.5px, 0.5py]
+
+        - ref: matrix_middle_num
+          shift: [-0.5px, 0.5py - pinkyStag]
+        - ref: matrix_middle_num
+          shift: [-0.5px, 0.5py]
+        - ref: matrix_middle_num
+          shift: [0.5px, 0.5py]
+        - ref: matrix_middle_num
+          shift: [0.5px, 0.5py - idxStag]
+
+        - ref: matrix_index_num
+          shift: [0.5px, 0.5py]
+        - ref: matrix_index_num
+          shift: [0.5px, 0.5py - idxStag]
+
+        - ref: matrix_inner_num
+          shift: [1.25px + 2, 0.5py]
+
+        - ref: thumbs_space_cluster
+          shift: [0.5px, 0.5py + 5]
+
+        - ref: thumbs_space_cluster
+          shift: [0.5px, -0.5py]
+
+        - ref: thumbs_layer_cluster
+          shift: [0.5px, -0.5py]
+        - ref: thumbs_layer_cluster
+          shift: [-0.5px, -0.5py]
+
+        - ref: matrix_middle_bottom
+          shift: [0.5px, -0.5py - 2pinkyStag]
+
+        - ref: matrix_pinky_bottom
+          shift: [0.5px, -0.5py]
+        - ref: matrix_pinky_bottom
+          shift: [-0.5px, -0.5py]
+
   hole_top_left:
     - what: circle
       where: matrix_outer_num
@@ -270,11 +319,11 @@ outlines:
       shift: [0.5kx, -0.5ky]
 
 pcbs:
-  test:
+  sailv3:
     outlines:
       main:
         outline: board
-    footprints:
+    footprints: &sailv3_footprints
       choc_hotswap:
         what: chocv3
         where: true
@@ -439,6 +488,47 @@ pcbs:
         where:
           ref: [matrix_middle_home]
           shift: [0.5kx, -0.5ky]
+
+  sailv3_34:
+    outlines:
+      main:
+        outline: board_34
+    footprints:
+      <<: *sailv3_footprints
+      choc_hotswap:
+        what: chocv3
+        where: /^(thumbs_(layer|space)_cluster|matrix_(pinky|ring|middle|index|inner)_.*)$/
+        params:
+          keycaps: true
+          reverse: true
+          hotswap: true
+          from: "{{column_net}}"
+          to: "{{colrow}}"
+      diode:
+        what: diode
+        where: /^(thumbs_(layer|space)_cluster|matrix_(pinky|ring|middle|index|inner)_.*)$/
+        params:
+          from: "{{colrow}}"
+          to: "{{row_net}}"
+        adjust:
+          shift: [0, -5]
+      via:
+        what: via
+        where: /^(thumbs_(layer|space)_cluster|matrix_(pinky|ring|middle|index|inner)_.*)$/
+        params:
+          net: "{{column_net}}"
+        adjust:
+          shift: [0, 3.5]
+      mounting_top_left:
+        what: mountinghole
+        where:
+          ref: [matrix_pinky_num]
+          shift: [0.5kx, -0.30ky]
+      mounting_bot_left:
+        what: mountinghole
+        where:
+          ref: [matrix_pinky_bottom]
+          shift: [0.5kx, 0.70ky]
 
 cases:
   _bottom:

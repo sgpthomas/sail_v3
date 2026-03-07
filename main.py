@@ -8,6 +8,7 @@ from pathlib import Path
 import itertools
 import math
 from collections import defaultdict
+import argparse
 
 
 MM = 100_000
@@ -198,6 +199,14 @@ def deseialize_waypoints(
 
 
 def main():
+    parser = argparse.ArgumentParser(description="Apply routes from a tracks TOML file")
+    parser.add_argument(
+        "--tracks",
+        default="tracks.toml",
+        help="Path to TOML route config (default: tracks.toml)",
+    )
+    args = parser.parse_args()
+
     try:
         kicad = KiCad()
         print(f"Connected to KiCad {kicad.get_version()}")
@@ -205,7 +214,7 @@ def main():
     except BaseException as e:
         print(f"Not connectd to KiCad: {e}")
 
-    config = Config("tracks.toml")
+    config = Config(args.tracks)
     print(config)
 
     sel = board.get_selection()
