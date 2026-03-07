@@ -21,12 +21,12 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y kicad
 
-      - name: Generate DRC and fabrication outputs
+      - name: Run DRC (non-blocking step)
+        id: drc
         run: |
           set -euo pipefail
 
-          mkdir -p ci_out/sailv3/gerbers ci_out/sailv3/drill
-          mkdir -p ci_out/sailv3_34/gerbers ci_out/sailv3_34/drill
+          mkdir -p ci_out/sailv3 ci_out/sailv3_34
 
           test -f output/pcbs/sailv3.kicad_pcb
           test -f output/pcbs/sailv3_34.kicad_pcb
@@ -39,6 +39,14 @@ jobs:
           else
             echo "kicad-cli on runner does not support 'pcb drc'; skipping DRC export"
           fi
+        continue-on-error: true
+
+      - name: Generate fabrication outputs
+        run: |
+          set -euo pipefail
+
+          mkdir -p ci_out/sailv3/gerbers ci_out/sailv3/drill
+          mkdir -p ci_out/sailv3_34/gerbers ci_out/sailv3_34/drill
 
           kicad-cli pcb export gerbers --output ci_out/sailv3/gerbers output/pcbs/sailv3.kicad_pcb
           kicad-cli pcb export drill --output ci_out/sailv3/drill --generate-map --map-format pdf output/pcbs/sailv3.kicad_pcb
@@ -62,3 +70,9 @@ jobs:
         with:
           name: sailv3_34_fabrication
           path: ci_out/sailv3_34_fabrication.zip
+
+      - name: Fail job if DRC failed
+        if: steps.drc.outcome == 'failure'
+        run: |
+          echo "DRC reported violations/errors. See ci_out/*/drc.json in uploaded artifacts."
+          exit 1

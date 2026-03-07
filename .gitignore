@@ -18,3 +18,7 @@ wheels/
 *.lck
 *.kicad_*
 !*.kicad_pcb
+
+# Local fabrication artifacts
+ci_out/
+output/fabrication/
