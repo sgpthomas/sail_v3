@@ -1,0 +1,55 @@
+name: PCB Fabrication
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  fabricate:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install KiCad CLI
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y kicad
+
+      - name: Generate DRC and fabrication outputs
+        run: |
+          set -euo pipefail
+
+          mkdir -p ci_out/sailv3/gerbers ci_out/sailv3/drill
+          mkdir -p ci_out/sailv3_34/gerbers ci_out/sailv3_34/drill
+
+          test -f output/pcbs/sailv3.kicad_pcb
+          test -f output/pcbs/sailv3_34.kicad_pcb
+
+          kicad-cli pcb drc --format json --output ci_out/sailv3/drc.json --exit-code-violations output/pcbs/sailv3.kicad_pcb
+          kicad-cli pcb export gerbers --output ci_out/sailv3/gerbers output/pcbs/sailv3.kicad_pcb
+          kicad-cli pcb export drill --output ci_out/sailv3/drill --generate-map --map-format pdf output/pcbs/sailv3.kicad_pcb
+
+          kicad-cli pcb drc --format json --output ci_out/sailv3_34/drc.json --exit-code-violations output/pcbs/sailv3_34.kicad_pcb
+          kicad-cli pcb export gerbers --output ci_out/sailv3_34/gerbers output/pcbs/sailv3_34.kicad_pcb
+          kicad-cli pcb export drill --output ci_out/sailv3_34/drill --generate-map --map-format pdf output/pcbs/sailv3_34.kicad_pcb
+
+      - name: Zip fabrication outputs
+        run: |
+          set -euo pipefail
+          (cd ci_out && zip -r sailv3_fabrication.zip sailv3)
+          (cd ci_out && zip -r sailv3_34_fabrication.zip sailv3_34)
+
+      - name: Upload sailv3 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sailv3_fabrication
+          path: ci_out/sailv3_fabrication.zip
+
+      - name: Upload sailv3_34 artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: sailv3_34_fabrication
+          path: ci_out/sailv3_34_fabrication.zip
