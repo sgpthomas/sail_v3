@@ -21,6 +21,10 @@ Split ergonomic keyboard project built with Ergogen + KiCad.
 - `sailv3`: main PCB
 - `sailv3_34`: no outer column + no `mod_cluster`
 
+### 34-key layout
+
+![sailv3_34 layout screenshot](images/sailv3-34-layout-screenshot.png)
+
 ## Quick Commands
 
 - `just sailv3_pcb`: generate PCB + apply routes for `sailv3`
