@@ -1,10 +1,22 @@
 # sail_v3
 
-Split ergonomic keyboard project built with Ergogen + KiCad.
+Split ergonomic keyboard project built with Ergogen + KiCad. This keyboard strongly resembles the Corne, but I wanted to design something myself for the sake of learning.
+
+This board also has support for a rotary encoder and a Pimoroni trackball that you can put on either half.
+
+I also added a 34 key variant, though I have not actually had this manufactured myself yet, so use at your own risk.
+
+## Manufacturing
+
+You can download the files necessary for manufacturing from the CI. If you go to the actions tab, and then click on the latest successful run, you should be able to download the fabrication files from the artifacts section.
+
+I have tested this with JLCPCB. You can just upload the zip file in it's entirety. You can choose whatever settings that you want, but I have used 1.6mm thickness with a Black PCB and then using LeadFree HASL for the surface finish. I leave everything else at the default setting.
 
 ## Photos
 
 ### Assembled prototype
+
+This was my first attempt at using CAD at all to design the case. And so I made some errors with sizing, hence the taped on batteries and the Pimoroni batteries.
 
 ![Assembled prototype, top view](images/sailv3-assembled-top.jpeg)
 
@@ -25,14 +37,6 @@ Split ergonomic keyboard project built with Ergogen + KiCad.
 
 ![sailv3_34 layout screenshot](images/sailv3-34-layout-screenshot.png)
 
-## Key Parts
-
-- Reset button: `E73:SW_TACT_ALPS_SKQGABE010` footprint (`footprints/kailh_mute_button.js`) — likely ALPS `SKQGABE010` (the footprint also references E-Switch TL3342-series in its description).
-- Trackball: Pimoroni Trackball Breakout, part `PIM447` (`footprints/pimoroni_trackball.js`).
-- Encoder footprint/project: `THQWGD001` (`footprints/THQWGD001.js`) and 3D print project links:
-  - GitHub: https://github.com/Taro-Hayashi/THQWGD001
-  - Printables: https://www.printables.com/model/949835-1u-wheel-encoder-thqwgd001
-
 ## Quick Commands
 
 - `just sailv3_pcb`: generate PCB + apply routes for `sailv3`
@@ -40,7 +44,12 @@ Split ergonomic keyboard project built with Ergogen + KiCad.
 - `just sailv3_34_pcb`: generate PCB + apply routes for `sailv3_34`
 - `just sailv3_34`: run full fabrication flow for `sailv3_34` (DRC, gerbers, drill)
 
-## Notes
+## TODO
 
-- Fill in build details, BOM, firmware, and assembly steps here.
-- Add links to CI artifacts once your workflow is finalized.
+- Source links for all of the various parts that I used
+- Document this Kicad wiring tool that I built
+- Include case files, or link to the Onshape project
+- Fix silkscreen for the JST battery connector
+- Move JST battery connector
+- Trackpoint support?? Would be fun to experiment with this
+- Move battery switch down a little bit
